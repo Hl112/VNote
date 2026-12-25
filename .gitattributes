@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+# Scripts that run inside WSL/Linux must stay LF even when checked out on Windows
+*.sh text eol=lf
+*.py text eol=lf
+
+# Windows scripts stay CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.exe binary
+*.onnx binary
+*.gguf binary

@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+release/
+*.tsbuildinfo
+.vite/
+
+# Local test / smoke artifacts
+.tmp-*/
+.e2e-tmp/
+.e2e/
+*.log
+npm-debug.log*
+
+# Environment and secret files (never commit keys or DPAPI blobs)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*credentials*.json
+settings.json
+
+# Python (local engine)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Models / engines downloaded by the installer (not part of source)
+local-engine/models/
+local-engine/engine/
+*.onnx
+*.gguf
+*.safetensors
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

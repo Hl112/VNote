@@ -1,0 +1,46 @@
+appId: com.vnote.desktop
+productName: VNote
+copyright: Copyright © 2026 VNote
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/@microsoft/copilot-sdk/**
+  - node_modules/@microsoft/copilot-sdk-win32-x64/**
+  - node_modules/koffi/**
+extraResources:
+  - from: resources/icon.png
+    to: icon.png
+  - from: resources/win-audio
+    to: win-audio
+    filter:
+      - 'vnote-app-audio.exe'
+  - from: local-engine
+    to: local-engine
+    filter:
+      - '**/*'
+      - '!tests/**'
+      - '!**/__pycache__/**'
+  - from: scripts/local-engine
+    to: scripts/local-engine
+    filter:
+      - '**/*'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.png
+  artifactName: VNote-${version}-setup-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: VNote
+  uninstallDisplayName: VNote
