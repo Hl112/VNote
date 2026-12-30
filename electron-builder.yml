@@ -44,3 +44,8 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: VNote
   uninstallDisplayName: VNote
+# Single-file portable exe: runs without installation (self-extracts to %TEMP%).
+# Build with `npm run dist:portable`.
+portable:
+  artifactName: VNote-${version}-portable-${arch}.${ext}
+  requestExecutionLevel: user

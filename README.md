@@ -118,9 +118,18 @@ npm start
 
 # Đóng gói bộ cài Windows (NSIS) vào thư mục release/
 npm run dist
+
+# Đóng gói bản portable 1 file .exe chạy ngay, không cần cài đặt
+npm run dist:portable
 ```
 
-Bộ cài tạo ra: `release/VNote-0.1.0-setup-x64.exe` (bản `win-unpacked/VNote.exe` dùng để chạy ngay không cần cài).
+Kết quả trong `release/`:
+
+- `VNote-0.1.0-setup-x64.exe` — bộ cài NSIS (`npm run dist`).
+- `VNote-0.1.0-portable-x64.exe` — **portable 1 file** (`npm run dist:portable`): chạy trực tiếp, không cần cài đặt; mỗi lần mở sẽ tự giải nén vào `%TEMP%` nên khởi động chậm hơn bản cài (vài giây đầu), dữ liệu/cài đặt vẫn nằm ở `%APPDATA%\VNote` (dùng chung với bản cài, không nằm cạnh file exe).
+- `win-unpacked/VNote.exe` — bản thư mục chạy ngay không cần cài, khởi động nhanh nhất (chép cả thư mục `win-unpacked` nếu muốn mang sang máy khác).
+
+Lưu ý: bản build chưa ký số nên Windows SmartScreen có thể cảnh báo ở lần mở đầu (chọn **More info → Run anyway**).
 
 ### Cấu hình trong Cài đặt (4 tab)
 
